@@ -1,26 +1,39 @@
 import { ClerkProvider } from "@clerk/expo";
+import { tokenCache } from "@clerk/expo/token-cache";
 import { Stack } from "expo-router";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { tokenCache } from '@clerk/expo/token-cache'
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+} from "react-native-safe-area-context";
 
-
-const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
+const publishableKey =
+  process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
 
 if (!publishableKey) {
-  throw new Error(process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
-    ? "Missing EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY environment variable"
-    : "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY is empty");
+  throw new Error(
+    "Missing EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY environment variable"
+  );
 }
 
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <SafeAreaView
-        style={{ flex: 1, backgroundColor: "#1f1f1b" }}
-        edges={["top", "left", "right"]}
+        style={{
+          flex: 1,
+          backgroundColor: "#1f1f1b",
+        }}
+        edges={["left", "right", "bottom"]}
       >
-    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
-          <Stack>
+        <ClerkProvider
+          publishableKey={publishableKey}
+          tokenCache={tokenCache}
+        >
+          <Stack
+            screenOptions={{
+              headerShown: false,
+            }}
+          >
             <Stack.Screen
               name="(tabs)"
               options={{

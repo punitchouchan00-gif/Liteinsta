@@ -12,13 +12,13 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarShowLabel: false,
+         tabBarShowLabel: false,
         tabBarStyle: {
       backgroundColor: '#130c0c',
     },
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].primary,
         tabBarInactiveTintColor: "#ad5d5d",
-        headerShown: true,
+        headerShown: false,
         tabBarButton: HapticTab,
       }}
     >
